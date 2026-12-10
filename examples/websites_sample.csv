@@ -1,0 +1,3 @@
+website_id,url,notes
+example_uk_01,https://example.co.uk,Replace with client-authorised UK target URLs
+example_uk_02,example.org,Missing scheme is normalised automatically to https://

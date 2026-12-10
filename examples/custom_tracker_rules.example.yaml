@@ -1,0 +1,26 @@
+# Example client-extensible tracking rule override file.
+# Enable via CONSENTWATCH_CUSTOM_TRACKER_RULES_PATH=examples/custom_tracker_rules.example.yaml
+schema_version: "1.0"
+rules_version: "custom-1.0"
+
+rules:
+  - rule_id: "hubspot_tracking_script"
+    version: "1.0.0"
+    technology: "HubSpot Analytics"
+    method: "script_url"
+    category: "SCRIPT_LOADED"
+    confidence: "HIGH"
+    host_patterns:
+      - "^js(-eu1)?\\.hs-scripts\\.com$"
+      - "^js(-eu1)?\\.hs-analytics\\.net$"
+    path_pattern: "\\.js$"
+    description: "HubSpot tracking loader script loaded."
+
+  - rule_id: "hubspot_cookie"
+    version: "1.0.0"
+    technology: "HubSpot Analytics"
+    method: "cookie_name"
+    category: "COOKIE_OBSERVED"
+    confidence: "MEDIUM"
+    cookie_pattern: "^(__hstc|hubspotutk|__hssc|__hssrc)$"
+    description: "HubSpot visitor/session cookie observed."

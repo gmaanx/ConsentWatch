@@ -1,0 +1,281 @@
+schema_version: "1.0"
+rules_version: "2026.1"
+limitations_note: >-
+  Detection reflects client-side observable browser network requests, cookies, and page objects.
+  First-party proxying, server-side tagging, and suppressed requests cannot be conclusively ruled out.
+
+rules:
+  # --- Google Analytics 4 ---
+  - rule_id: "ga4_script_gtag"
+    version: "1.0.0"
+    technology: "Google Analytics 4"
+    method: "script_url"
+    category: "SCRIPT_LOADED"
+    confidence: "HIGH"
+    host_patterns:
+      - "(^|\\.)googletagmanager\\.com$"
+    path_pattern: "^/gtag/js$"
+    query_param_regex:
+      id: "^G-[A-Z0-9]+$"
+    description: "Google gtag.js loader configured with a GA4 measurement ID (G-*)."
+
+  - rule_id: "ga4_collect_event"
+    version: "1.0.0"
+    technology: "Google Analytics 4"
+    method: "hostname_path"
+    category: "EVENT_OBSERVED"
+    confidence: "HIGH"
+    host_patterns:
+      - "(^|\\.)google-analytics\\.com$"
+      - "^analytics\\.google\\.com$"
+      - "^region[0-9]+\\.google-analytics\\.com$"
+      - "^region[0-9]+\\.analytics\\.google\\.com$"
+    path_pattern: "^/g/collect$"
+    query_param_regex:
+      en: ".+"
+    description: "GA4 measurement event transmitted to /g/collect with event name (en)."
+
+  - rule_id: "ga4_collect_endpoint"
+    version: "1.0.0"
+    technology: "Google Analytics 4"
+    method: "hostname_path"
+    category: "ENDPOINT_CONTACTED"
+    confidence: "HIGH"
+    host_patterns:
+      - "(^|\\.)google-analytics\\.com$"
+      - "^analytics\\.google\\.com$"
+      - "^region[0-9]+\\.google-analytics\\.com$"
+      - "^region[0-9]+\\.analytics\\.google\\.com$"
+    path_pattern: "^/g/collect$"
+    description: "GA4 measurement endpoint /g/collect contacted."
+
+  - rule_id: "ga4_cookie"
+    version: "1.0.0"
+    technology: "Google Analytics 4"
+    method: "cookie_name"
+    category: "COOKIE_OBSERVED"
+    confidence: "MEDIUM"
+    cookie_pattern: "^_ga(_[A-Z0-9]+)?$"
+    description: "Google Analytics client/session cookie (_ga or _ga_*)."
+
+  # --- Google Ads ---
+  - rule_id: "gads_script_gtag_aw"
+    version: "1.0.0"
+    technology: "Google Ads"
+    method: "script_url"
+    category: "SCRIPT_LOADED"
+    confidence: "HIGH"
+    host_patterns:
+      - "(^|\\.)googletagmanager\\.com$"
+    path_pattern: "^/gtag/js$"
+    query_param_regex:
+      id: "^AW-[A-Z0-9]+$"
+    description: "Google gtag.js loader configured with a Google Ads conversion ID (AW-*)."
+
+  - rule_id: "gads_conversion_endpoint"
+    version: "1.0.0"
+    technology: "Google Ads"
+    method: "hostname_path"
+    category: "ENDPOINT_CONTACTED"
+    confidence: "HIGH"
+    host_patterns:
+      - "(^|\\.)googleadservices\\.com$"
+      - "(^|\\.)google\\.com$"
+      - "(^|\\.)google\\.co\\.uk$"
+    path_pattern: "^/pagead/(conversion|1p-conversion|1p-user-list|viewthroughconversion)"
+    description: "Google Ads conversion or remarketing endpoint contacted."
+
+  - rule_id: "gads_doubleclick_collect"
+    version: "1.0.0"
+    technology: "Google Ads"
+    method: "hostname_path"
+    category: "ENDPOINT_CONTACTED"
+    confidence: "MEDIUM"
+    host_patterns:
+      - "^stats\\.g\\.doubleclick\\.net$"
+      - "^googleads\\.g\\.doubleclick\\.net$"
+    path_pattern: "^/(g/collect|pagead/)"
+    description: "Google Ads / DoubleClick advertising measurement endpoint contacted."
+
+  - rule_id: "gads_cookie_gcl"
+    version: "1.0.0"
+    technology: "Google Ads"
+    method: "cookie_name"
+    category: "COOKIE_OBSERVED"
+    confidence: "MEDIUM"
+    cookie_pattern: "^(_gcl_au|_gcl_aw|_gcl_dc|IDE|test_cookie)$"
+    description: "Google Ads / DoubleClick click or attribution cookie observed."
+
+  # --- Meta Pixel ---
+  - rule_id: "meta_pixel_script"
+    version: "1.0.0"
+    technology: "Meta Pixel"
+    method: "script_url"
+    category: "SCRIPT_LOADED"
+    confidence: "HIGH"
+    host_patterns:
+      - "^connect\\.facebook\\.net$"
+    path_pattern: "/fbevents\\.js$"
+    description: "Meta Pixel loader script (fbevents.js) loaded."
+
+  - rule_id: "meta_pixel_event"
+    version: "1.0.0"
+    technology: "Meta Pixel"
+    method: "hostname_path"
+    category: "EVENT_OBSERVED"
+    confidence: "HIGH"
+    host_patterns:
+      - "(^|\\.)facebook\\.com$"
+    path_pattern: "^/tr/?$"
+    query_param_regex:
+      ev: ".+"
+    description: "Meta Pixel tracking event transmitted to /tr with event parameter (ev)."
+
+  - rule_id: "meta_pixel_endpoint"
+    version: "1.0.0"
+    technology: "Meta Pixel"
+    method: "hostname_path"
+    category: "ENDPOINT_CONTACTED"
+    confidence: "HIGH"
+    host_patterns:
+      - "(^|\\.)facebook\\.com$"
+    path_pattern: "^/tr/?$"
+    description: "Meta Pixel endpoint /tr contacted."
+
+  - rule_id: "meta_pixel_cookie"
+    version: "1.0.0"
+    technology: "Meta Pixel"
+    method: "cookie_name"
+    category: "COOKIE_OBSERVED"
+    confidence: "MEDIUM"
+    cookie_pattern: "^(_fbp|_fbc)$"
+    description: "Meta Pixel browser/click identifier cookie (_fbp or _fbc)."
+
+  - rule_id: "meta_pixel_page_object"
+    version: "1.0.0"
+    technology: "Meta Pixel"
+    method: "page_object"
+    category: "PAGE_OBJECT_OBSERVED"
+    confidence: "MEDIUM"
+    page_object: "fbq"
+    description: "Meta Pixel global function window.fbq observed."
+
+  # --- Microsoft Clarity ---
+  - rule_id: "clarity_script"
+    version: "1.0.0"
+    technology: "Microsoft Clarity"
+    method: "script_url"
+    category: "SCRIPT_LOADED"
+    confidence: "HIGH"
+    host_patterns:
+      - "(^|\\.)clarity\\.ms$"
+    path_pattern: "^/tag/"
+    description: "Microsoft Clarity tag script loaded."
+
+  - rule_id: "clarity_collect_event"
+    version: "1.0.0"
+    technology: "Microsoft Clarity"
+    method: "hostname_path"
+    category: "EVENT_OBSERVED"
+    confidence: "HIGH"
+    host_patterns:
+      - "(^|\\.)clarity\\.ms$"
+    path_pattern: "^/collect$"
+    description: "Microsoft Clarity telemetry beacon sent to /collect."
+
+  - rule_id: "clarity_cookie"
+    version: "1.0.0"
+    technology: "Microsoft Clarity"
+    method: "cookie_name"
+    category: "COOKIE_OBSERVED"
+    confidence: "HIGH"
+    cookie_pattern: "^(_clck|_clsk|CLID)$"
+    description: "Microsoft Clarity session/user cookie observed."
+
+  - rule_id: "clarity_page_object"
+    version: "1.0.0"
+    technology: "Microsoft Clarity"
+    method: "page_object"
+    category: "PAGE_OBJECT_OBSERVED"
+    confidence: "MEDIUM"
+    page_object: "clarity"
+    description: "Microsoft Clarity global function window.clarity observed."
+
+  # --- Hotjar ---
+  - rule_id: "hotjar_script"
+    version: "1.0.0"
+    technology: "Hotjar"
+    method: "script_url"
+    category: "SCRIPT_LOADED"
+    confidence: "HIGH"
+    host_patterns:
+      - "^static\\.hotjar\\.com$"
+      - "^script\\.hotjar\\.com$"
+    path_pattern: "(hotjar-|modules\\.)"
+    description: "Hotjar script loaded from static.hotjar.com or script.hotjar.com."
+
+  - rule_id: "hotjar_endpoint"
+    version: "1.0.0"
+    technology: "Hotjar"
+    method: "hostname_path"
+    category: "ENDPOINT_CONTACTED"
+    confidence: "HIGH"
+    host_patterns:
+      - "(^|\\.)hotjar\\.com$"
+      - "(^|\\.)hotjar\\.io$"
+    path_pattern: "^/(api|v[0-9]|in)/"
+    description: "Hotjar telemetry or configuration endpoint contacted."
+
+  - rule_id: "hotjar_cookie"
+    version: "1.0.0"
+    technology: "Hotjar"
+    method: "cookie_name"
+    category: "COOKIE_OBSERVED"
+    confidence: "HIGH"
+    cookie_pattern: "^(_hjSession|_hjSessionUser|_hjid|_hjIncludedInSessionSample)"
+    description: "Hotjar session or visitor cookie observed."
+
+  - rule_id: "hotjar_page_object"
+    version: "1.0.0"
+    technology: "Hotjar"
+    method: "page_object"
+    category: "PAGE_OBJECT_OBSERVED"
+    confidence: "MEDIUM"
+    page_object: "hj"
+    description: "Hotjar global function window.hj observed."
+
+  # --- Additional Reliable Technologies ---
+  - rule_id: "gtm_container_script"
+    version: "1.0.0"
+    technology: "Google Tag Manager"
+    method: "script_url"
+    category: "SCRIPT_LOADED"
+    confidence: "HIGH"
+    host_patterns:
+      - "(^|\\.)googletagmanager\\.com$"
+    path_pattern: "^/gtm\\.js$"
+    query_param_regex:
+      id: "^GTM-[A-Z0-9]+$"
+    description: "Google Tag Manager container script loaded (tag manager, not itself an analytics event)."
+
+  - rule_id: "tiktok_pixel_script"
+    version: "1.0.0"
+    technology: "TikTok Pixel"
+    method: "script_url"
+    category: "SCRIPT_LOADED"
+    confidence: "HIGH"
+    host_patterns:
+      - "^analytics\\.tiktok\\.com$"
+    path_pattern: "/events\\.js$"
+    description: "TikTok Pixel loader script loaded."
+
+  - rule_id: "linkedin_insight_script"
+    version: "1.0.0"
+    technology: "LinkedIn Insight Tag"
+    method: "script_url"
+    category: "SCRIPT_LOADED"
+    confidence: "HIGH"
+    host_patterns:
+      - "^snap\\.licdn\\.com$"
+    path_pattern: "/insight\\.min\\.js$"
+    description: "LinkedIn Insight Tag loader script loaded."

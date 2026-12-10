@@ -1,0 +1,30 @@
+# Sample ConsentWatch YAML configuration file
+# Pass with: consentwatch audit --input websites.csv --config examples/consentwatch.example.yaml
+# Keep proxy credentials in environment variables (.env), never in this file.
+
+output_dir: output
+concurrency: 2
+per_domain_delay_s: 1.5
+max_transient_retries: 1
+
+headless: true
+locale: en-GB
+timezone: Europe/London
+accept_language: "en-GB,en;q=0.9"
+viewport_width: 1366
+viewport_height: 768
+
+navigation_timeout_ms: 30000
+banner_wait_ms: 6000
+before_observation_s: 8.0
+post_consent_observation_s: 8.0
+interaction_timeout_ms: 10000
+
+uk_geo_provider_url: "https://ipwho.is/"
+strict_uk: false
+skip_uk_preflight: false
+
+capture_screenshots: true
+hash_evidence: true
+redact_cookie_values: true
+screenshot_retention_days: 30
