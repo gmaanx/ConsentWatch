@@ -147,3 +147,16 @@ pytest -s tests/
 - [Editable Architecture Diagram (Draw.io)](docs/architecture.drawio)
 - [Requirement Traceability Matrix](docs/REQUIREMENT_TRACEABILITY_MATRIX.md)
 - [Test, Benchmark & Validation Report](docs/TEST_AND_VALIDATION_REPORT.md)
+
+---
+
+## Real Execution Screenshots (Controlled Engineering Fixtures)
+
+All screenshots below were captured directly from real local executions against controlled synthetic engineering fixtures (`tests/fixtures/local_test_server.py`) and the live verification suite — never mocked or fabricated.
+
+| Screenshot | Purpose |
+| :--- | :--- |
+| ![Audit Overview](docs/screenshots/01-audit-overview.png) | **01-audit-overview.png** — Live SQLite overview, UK IP preflight status, detected CMPs, observed trackers, and completed batch runs. |
+| ![Consent Comparison](docs/screenshots/02-consent-comparison.png) | **02-consent-comparison.png** — Side-by-side isolated `BEFORE` / `REJECT` / `ACCEPT` verification evidence, cookies, trackers, Consent Mode signals, and real captured screenshots. |
+| ![Research Export](docs/screenshots/03-research-export.png) | **03-research-export.png** — Filterable research table and reproducible CSV / ZIP / anonymised research export controls. |
+| ![Test Results](docs/screenshots/04-test-results.png) | **04-test-results.png** — Live Windows Terminal run of `ruff check`, `mypy`, all 28 `pytest` tests, and `consentwatch doctor`. |
